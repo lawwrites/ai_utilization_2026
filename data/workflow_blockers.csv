@@ -1,0 +1,88 @@
+id,workflow_blockers,workflow_related_search,client_workflow_related_questions,client_workflow_blockers,client_workflow_blockers_context,role_workflow_blockers,role_workflow_blockers_context
+1,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Ask a Coworker,Source Media and Production Asset Archiving ,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),"Corporate Media Asset Management / Digital Archive User Support (Client Requests Services) - Users have questions about how to find workflows or who to contact when they don't have access to the content they want. A specific instance is when a CBS Marketing client wanted access to Season 33 of Amazing Race, and it meant contacting The Global QC, but nowhere in VMS could a client obtain that information. And the client needed the content right away.", Source Media and Production Asset Archiving (Production drops off media and team archives),Source Media and Production Asset Archiving (Production drops off media and team archives) - Archiving can take 4 to 8 weeks because of having to troubleshoot ingest errors and coordinate the troubleshooting with Pitstop.
+1,Source Media and Production Asset Archiving ,My Paramount,Review and Approval Services ,Production Asset Workflow and Server Environment Management,"Production Asset Workflow and Server Environment Management - We are not in the cloud, which limits what media Is where on each coast’s SAN. Sometimes clients want access to media instantly and don’t want to wait for transferring. ",Production Asset Workflow and Server Environment Management,Null
+1,Review and Approval Services ,Slack (search for files),null,Null,Null,Null,Null
+1,Production Asset Workflow and Server Environment Management,Microsoft Copilot,null,Null,Null,Null,Null
+1,AI-Powered Content Search Services,Confluence,null,Null,Null,Null,Null
+1,null,null,null,Null,Null,Null,Null
+2,Source Media and Production Asset Archiving ,Slack (search for files), Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Null,Null,Null,Null
+2,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Outlook,Review and Approval Services ,Null,Null,Null,Null
+2,Review and Approval Services ,Ask a Coworker,Null,Null,Null,Null,Null
+2,Null,Airtable (Media Base),Null,Null,Null,Null,Null
+2,Null,Null,Null,Null,Null,Null,Null
+2,Null,Null,Null,Null,Null,Null,Null
+2,Null,Null,Null,Null,Null,Null,Null
+3,Media Access and Transfer Services,Airtable (Media Base), Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Null,Null,Null,Null
+3,Source Media and Production Asset Archiving ,Outlook,Media Access and Transfer Services ,Null,Null,Null,Null
+3,Review and Approval Services ,Slack (search for files),Null,Null,Null,Null,Null
+3,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Ask a Coworker,Null,Null,Null,Null,Null
+3,Null,Confluence,Null,Null,Null,Null,Null
+3,Null,Null,Null,Null,Null,Null,Null
+3,Null,Null,Null,Null,Null,Null,Null
+3,Null,Null,Null,Null,Null,Null,Null
+4,AI-Powered Content Search Services,Outlook,Corporate Media Asset Management,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Corporate Media Asset Management / Digital Archive User Support (Client Requests Services) -  clients find it difficult to navigate OpenText and search for assets they need,AI-Powered content search services,AI-Powered content search services - I'm personally never sure how to access these tools for use when searching?
+4,Production Asset Workflow and Server Environment Management ,Ask a Coworker,Media Access and Transfer Services ,Media Access and Transfer Services,"Media Access and Transfer Services - As with the example, clients are surprised when large items take a long time to transfer and are confused when they cannot access locked media",Null,Null
+4,Media Access and Transfer Services,Airtable (Media Base),Null,Null,Null,Null,Null
+4,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Confluence,Null,Null,Null,Null,Null
+4,Source Media and Production Asset Archiving ,Null,Null,Null,Null,Null,Null
+4,Null,Null,Null,Null,Null,Null,Null
+4,Null,Null,Null,Null,Null,Null,Null
+4,Null,Null,Null,Null,Null,Null,Null
+4,Null,Null,Null,Null,Null,Null,Null
+5,Production Asset Workflow and Server Environment Management,Airtable (Media Base), Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Corporate Media Asset Management / Digital Archive User Support (Client Requests Services) - training and re-training new clients on VMS (quarterly),Source Media and Production Asset Archiving ,"Source Media and Production Asset Archiving  - for long periods of time, some services were malfunctioning and it takes a while to fix these errors. One instance is, December 2025."
+5,Media Access and Transfer Services,Slack (search for files),Null,Null,null,Null,Null
+5,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Outlook,Null,Null,Null,Null,Null
+5,Review and Approval Services ,Ask a Coworker,Null,Null,Null,Null,Null
+5,Source Media and Production Asset Archiving ,Null,Null,Null,Null,Null,Null
+5,Null,Null,Null,Null,Null,Null,Null
+5,Null,Null,Null,Null,Null,Null,Null
+5,Null,Null,Null,Null,Null,Null,Null
+5,Null,Null,Null,Null,Null,Null,Null
+6,Scheduling and Booking Stations According to Space Utilization,Slack (search for files),null,Scheduling and Booking stations according to Space Utilization ,Scheduling and Booking Staff According to Space Utilization -The only workflow we have clients using is for BET MG Marketing and the Acquisition teams to submit edit/audio/vo requests. There have been no complaints and the process is very fast. It is not AI,Null,Null
+6,Null,Outlook,null,Null,Null,Null,Null
+6,null,EPPO Sharepoint,null,Null,Null,Null,Null
+6,null,Ask a Coworker,null,Null,Null,Null,Null
+6,null,My Paramount,null,Null,Null,Null,Null
+6,null,Microsoft Copilot,null,Null,Null,Null,Null
+6,null,null,null,Null,Null,Null,Null
+6,null,null,null,Null,Null,Null,Null
+,AI-Powered Content Search Services ,"Outlook,Slack (search for files),Ask a Coworker,Airtable (Media Base)",AI-Powered Content Search Services ,,Null,Null,Null
+7,AI-Powered Content Search Services ,Outlook,AI-Powered Content Search Services ,Quickture,"Quickture -  A small team manages it and doesn't allow access for support. Clients constantly reach out for support and I have to redirect them to  another team (VTAS) for any type of support, whether its onboarding or technical support. So it slows down solutions. ",Quickture,"Quickture -  A small team manages it and doesn't allow access for support. Clients constantly reach out for support and I have to redirect them to  another team (VTAS) for any type of support, whether its onboarding or technical support. So it slows down solutions. "
+7,null,Slack (search for files),null,Null,Null,,
+7,null,Ask a Coworker,null,Null,Null,,
+7,null,Airtable (Media Base),null,Null,Null,,
+7,null,null,null,Null,Null,,
+7,null,null,null,Null,Null,,
+7,null,null,null,Null,Null,,
+7,null,null,null,Null,Null,,
+7,null,null,null,Null,Null,,
+7,null,null,null,Null,Null,,
+7,null,null,null,Null,Null,,
+8,Production Asset Workflow and Server Environment Management,Ask a Coworker, Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),"Poor metadata in VMS or VMS malfunctioning, clipping workflow and the format doesn't allow so have to troubleshoot, where to troubleshoot. Can have a high failure rate. Something is needed urgently and it will take time to troubleshoot. Working with PitStop and ProdOps can be convoluted. Having to figure out the keywords and metadata. ",Digital Archive User Support,"Digital Archive User Support - Poor metadata in VMS or VMS malfunctioning, clipping workflow and the format doesn't allow so have to troubleshoot, where to troubleshoot. Can have a high failure rate. Something is needed urgently and it will take time to troubleshoot. Working with PitStop and ProdOps can be convoluted. Having to figure out the keywords and metadata."
+8,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Google Search,Null,Null,Null,Null,Null
+8,Media Access and Transfer Services,Null,Null,Null,Null,Null,Null
+8,Source Media and Production Asset Archiving ,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+8,Null,Null,Null,Null,Null,Null,Null
+9,Production Asset Workflow and Server Environment Management,EPPO Sharepoint,Production Asset Workflow and Server Environment Management,Corporate Media Asset Management/Digital Archive User Support (Client Requests Services),"Corporate Media Asset Management/Digital Archive User Support (Client Requests Services) - Migration from MediaSilo to Frame.io
+",Production Asset Workflow and Server Environment Management," (Content Agent, Vantage, Airtable) - Building an Airtable for content security because they have a lot of data. It's a longterm project in the early stages."
+9,Media Access and Transfer Services,Ask a Coworker,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),Production Asset Workflow and Server Environment Management,"Airtable - Clients come to us for changes that range from create a form to revamp for content security. It can be limited bandwith from those teams, so they come to use for Airtable services. ",Production Asset Workflow and Server Environment Management," Clients come to us for changes that range from create a form to revamp for content security. It can be limited bandwith from those teams, so they come to use for Airtable services. "
+9,Streaming and Production Services,Confluence,Null,Corporate Media Asset Management/Digital Archive User Support (Client Requests Services),"Clients have lots of question. Just starting to launch the Content Agent and Vantage automated uploads into Frame.io V4 using a script Jared created, and clients are asking what is this? Just need for clients to get into Frame.io and experience it and the questions will go away.",Null,Null
+9,Null,Null,Null,Null,Null,Null,Null
+9,Null,Null,Null,Null,Null,Null,Null
+9,Null,Null,Null,Null,Null,Null,Null
+9,Null,Null,Null,Null,Null,Null,Null
+9,Null,Null,Null,Null,Null,Null,Null
+10,Scheduling and Booking Staff According to Space Utilization,Microsoft Copilot,Scheduling and Booking Stations According to Space Utilization,Scheduling and Booking stations according to Space Utilization ,"Scheduling and Booking stations according to Space Utilization --  Needs Assessment - Clients are most confused by the lack of information that they have. The Who, what, when, and where can be missing, which is often not in the client's control when  trying to get a shoot together. 
+",Scheduling and Booking stations according to Space Utilization ,Operations - Scheduling and Booking stations according to Space Utilization - finding out what the client needs 
+,Null,Null,Production Asset Workflow and Server Environment Management ,Null,Null,Scheduling and Booking stations according to Space Utilization ,"Operations - followup - [Team] has to follow up and make sure we can get enough information as much as possible to make smart guesses around, what do you think the earliest it could happen, what technology are you leaning to premiere or avid?"

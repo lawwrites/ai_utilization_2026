@@ -1,0 +1,86 @@
+id,essential_workflow_tools,everyday_tasks_automate-ai_wish,workflow_optimization_with_ai,microsoft_copilot_tool_rating_1_to_5,slack_ai_tool_rating_1_to_5,zoom_smart_recordings_tool_rating_1_to_5,zapier_tool_rating_1_to_5,paramount_ai_visual_search_tool_rating_1_to_5,adobe_creative_cloud_ai_tool_rating_1_to_5,client_requests_paramount_approved_ai_tools,fave_paramount_approved_ai_tools,least_fave_paramount_approved_ai_tools,ai_automation_tool_wish_list
+1,Airtable,Content Security,Media Access and Transfer Services ,2,2,0,2,0,2,Adobe Creative Cloud AI,Asana - Automation Tools,Zapier,Null
+1,Jump Desktop,Archive,Corporate Media Asset Management / Digital Archive User Support (Client Requests Services),0,0,0,0,0,0,Topaz Labs AI,Cursor,Null,Null
+1,Adobe Creative Suite,Client Status Updates,null,0,0,0,0,0,0,OpenAI ChatGPT Enterprise,Adobe Creative Cloud AI,Null,Null
+1,Shotput Studio,Team Updates,null,0,0,0,0,0,0,Google Gemini,Google Workspace,Null,Null
+1,VMS,null,null,0,0,0,0,0,0,Null,Google Gemini,Null,Null
+1,null,null,null,0,0,0,0,0,0,Null,Claude Anthropic,Null,Null
+2,Shotput Studio,Media Handling,Live Clipping and Publishing ,0,1,3,0,0,1,Adobe Creative Cloud AI,Zoom  Meeting,Null,Asana - Automation Tools
+2,Telestream Content Agent,Archive,Content Search Services ,0,0,0,0,0,0,Quickture AI Assistant,Adobe Creative Cloud AI,Null,Null
+2,Adobe Creative Suite,Client Status Updates,Review and Approval Services ,0,0,0,0,0,0,OpenAI ChatGPT Enterprise,Airtable - Automation Tools,Null,Null
+2,Airtable,Onboarding,Null,0,0,0,0,0,0,Null,OpenAI ChatGPT Enterprise,Null,Null
+2,Signiant Media Shuttle,Team Updates,Null,0,0,0,0,0,0,Null,Null,Null,Null
+2,Frame.io,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+2,VMS,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+3,Airtable,Client Status Updates,Null,0,1,2,5,0,2,Adobe Creative Cloud AI,OpenAI ChatGPT Enterprise,Null,Amazon AWS Translate
+3,Jira,Null,Null,0,0,0,0,0,0,OpenAI ChatGPT Enterprise,Zoom  Meeting,Null,Null
+3,VMS,Null,Null,0,0,0,0,0,0,Quickture AI Assistant,Adobe Creative Cloud AI,Null,Null
+3,Frame.io,Null,Null,0,0,0,0,0,0,Zapier AI,Null,Null,Null
+3,Signiant Media Shuttle,Null,Null,0,0,0,0,0,0,Zoom  Meeting,Null,Null,Null
+3,Aspera Shares / Aspera Faspex,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+3,Telestream Vantage,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+3,Avid Nexis Management Console,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+4,Airtable,Onboarding,Content Search Services ,0,0,1,0,1,0,Zoom  Meeting,Null,Null,Airtable - Automation Tools
+4,Jira,Client Status Updates,Scheduling and Booking stations according to Space Utilization ,0,0,0,0,0,0,Google Workspace,Null,Null,Jira - Automation Tools
+4,VMS,Null,Scheduling and Booking Stations According to Space Utilization,0,0,0,0,0,0,Null,Null,Null,Null
+4,Jump Desktop,Null,Production Asset Workflow and Server Environment Management,0,0,0,0,0,0,Null,Null,Null,Null
+4,Frame.io,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+4,Aspera Shares / Aspera Faspex,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+4,Signiant Media Shuttle,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+4,Avid Nexis Management Console,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+4,Microsoft 365,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+5,Airtable,Archive,Review and Approval Services ,0,1,1,1,0,1,Quickture AI Assistant,Null,Null,Twelve Labs
+5,Jump Desktop,Null,Live Clipping and Publishing ,0,0,0,0,0,0,Null,Null,Null,Zapier AI
+5,Adobe Creative Suite,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+5,Avid,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+5,Shotput Studio,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+5,VMS,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+5,Frame.io,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+5,Keeper,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+5,Avid Nexis Management Console,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+6,Airtable,Onboarding,Scheduling and Booking Stations According to Space Utilization,1,1,1,0,0,0,Null,Microsoft Copilot,Null,Null
+6,Microsoft SharePoint,null,null,0,0,0,0,0,0,Null,Zoom  Meeting,Null,Null
+6,Microsoft 365,null,null,0,0,0,0,0,0,Null,Airtable - Automation Tools,Null,Null
+6,null,null,null,0,0,0,0,0,0,Null,Null,Null,Null
+6,null,null,null,0,0,0,0,0,0,Null,Null,Null,Null
+6,null,null,null,0,0,0,0,0,0,Null,Null,Null,Null
+6,null,null,null,0,0,0,0,0,0,Null,Null,Null,Null
+6,null,null,null,0,0,0,0,0,0,Null,Null,Null,Null
+,"Airtable,Jump Desktop,MovieRecorder,DaVinci Resolve,Adobe Creative Suite,Avid,Shotput Studio,LucidLink,Avid Nexis Management Console,Microsoft SharePoint,Microsoft 365","Client Status Updates,Onboarding",Scheduling and Booking Stations According to Space Utilization,0,1,0,0,0,1,"Adobe Creative Cloud AI,OpenAI ChatGPT Enterprise,Runway ML,Topaz Labs AI","Adobe Creative Cloud AI,Claude Anthropic",Quickture AI Assistant,Claude Anthropic
+7,Airtable,Client Status Updates,Scheduling and Booking Stations According to Space Utilization,0,1,0,0,0,0,Adobe Creative Cloud AI,Adobe Creative Cloud AI,Quickture AI Assistant,Claude Anthropic
+7,Jump Desktop,Onboarding,,0,0,0,0,0,0,OpenAI ChatGPT Enterprise,Claude Anthropic,Null,Null
+7,MovieRecorder,null,,0,0,0,0,0,0,Runway ML,Null,Null,Null
+7,DaVinci Resolve,null,,0,0,0,0,0,0,Topaz Labs AI,Null,Null,Null
+7,Adobe Creative Suite,null,,0,0,0,0,0,0,Null,Null,Null,Null
+7,Avid,null,,0,0,0,0,0,0,Null,Null,Null,Null
+7,Shotput Studio,null,,0,0,0,0,0,0,Null,Null,Null,Null
+7,LucidLink,null,,0,0,0,0,0,0,Null,Null,Null,Null
+7,Avid Nexis Management Console,null,,0,0,0,0,0,0,Null,Null,Null,Null
+7,Microsoft SharePoint,null,,0,0,0,0,0,0,Null,Null,Null,Null
+7,Microsoft 365,null,,0,0,0,0,0,0,Null,Null,Null,Null
+8,Airtable,Team Updates,Review and Approval Services ,0,0,0,0,1,2,Adobe Creative Cloud AI,Adobe Creative Cloud AI,Null,Null
+8,Jira,Paramount Requirements,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Jump Desktop,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Citrix Receiver/Workspace,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Adobe Creative Suite,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Shotput Studio,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,rsync,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,VMS,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,LucidLink,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Sony Ci,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Frame.io,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Signiant Media Shuttle,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Aspera Shares / Aspera Faspex,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Keeper,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Microsoft SharePoint,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+8,Microsoft 365,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+9,Airtable,Archive,Production Asset Workflow and Server Environment Management,1,0,3,5,0,0,Paramount AI Visual Search,Adobe Creative Cloud AI,Microsoft Copilot,Airtable - Automation Tools
+9,Jira,Onboarding,Null,0,0,0,0,0,0,Null,OpenAI ChatGPT Enterprise,Null,Scribe
+9,Avid,Null,Null,0,0,0,0,0,0,Null,Zapier,Null,Null
+9,Telestream Content Agent,Null,Null,0,0,0,0,0,0,Null,Zoom  Meeting,Null,Null
+9,Telestream Vantage,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+9,Frame.io,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+9,Microsoft SharePoint,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+9,SDNA,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null
+10,Avid,Client Status Updates,Scheduling and Booking stations according to Space Utilization ,3,0,3,0,0,0,Null,OpenAI ChatGPT Enterprise,Null,Null
+,Microsoft 365,Null,Null,0,0,0,0,0,0,Null,Null,Null,Null

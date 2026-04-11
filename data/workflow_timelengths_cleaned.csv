@@ -1,0 +1,35 @@
+id,workflow_time_lengths,min_workflow_time_lengths_hours,max_workflow_time_lengths_hours
+1,Media Access and Transfer Services,0.5,1.0
+1,"Production Asset, Workflow, Server Environment Management",0.5,1.0
+1,Source Media and Production Asset Archiving,8.0,80.0
+1,Review and Approval Services,0.25,2.0
+1,AI Powered Content Searchs,0.08,0.33
+2,"Production Asset, Workflow, Server Environment Management",4.0,8.0
+2,Media Access and Transfer Services,0.5,1.5
+2,Corporate Media Asset Management / Digital Archive User Support,,
+2,Review and Approval Services,1.0,1.0
+2,Source Media and Production Asset Archiving,120.0,160.0
+3,Media Access and Transfer Services,1.0,48.0
+3,Source Media and Production Asset Archiving,2.0,3.0
+3,Review and Approval Services,1.0,2.0
+3,Corporate Media Asset Management / Digital Archive User Support,0.5,1.0
+4,"Production Asset, Workflow, Server Environment Management",2.0,5.0
+4,Media Access and Transfer Services,1.0,1.0
+4,Corporate Media Asset Management / Digital Archive User Support,0.5,5.0
+4,Source Media and Production Asset Archiving,1.0,5.0
+4,AI Powered Content Searchs,0.0,0.5
+5,"Production Asset, Workflow, Server Environment Management",6.0,6.0
+5,Media Access and Transfer Services,1.0,1.0
+5,Corporate Media Asset Management / Digital Archive User Support,3.0,3.0
+5,Review and Approval Services,2.0,2.0
+5,Source Media and Production Asset Archiving,160.0,320.0
+7,Scheduling and Booking Stations,8.0,16.0
+7,"Production Asset, Workflow, Server Environment Management",1.0,80.0
+7,Graphics and Animation Finishing / Versioning,1.0,80.0
+8,"Production Asset, Workflow, Server Environment Management",2.0,2.0
+8,Media Access and Transfer Services,0.08,2.0
+8,Corporate Media Asset Management / Digital Archive User Support,2.0,4.0
+8,Source Media and Production Asset Archiving,2.0,3.0
+8,Review and Approval Services,0.17,0.17
+9,"Production Asset, Workflow, Server Environment Management",7.0,7.0
+9,Media Access and Transfer Services,1.0,1.0

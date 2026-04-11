@@ -1,0 +1,36 @@
+id,role,operation_team_division,role_workflows
+1,Coordinator,Media,Media Access and Transfer Services
+1,Coordinator,Media,Source Media and Production Asset Archiving
+1,Coordinator,Media,Production Asset Workflow and Server Environment Management
+1,Coordinator,Media,Review and Approval Services
+1,Coordinator,Media,AI-Powered Content Search Services
+2,Coordinator,Media,Production Asset Workflow and Server Environment Management
+2,Coordinator,Media,Media Access and Transfer Services
+2,Coordinator,Media,Corporate Media Asset Management / Digital Archive User Support
+2,Coordinator,Media,Review and Approval Services
+2,Coordinator,Media,Source Media and Production Asset Archiving
+3,Manager,Media,Media Access and Transfer Services
+3,Manager,Media,Source Media and Production Asset Archiving
+3,Manager,Media,Review and Approval Services
+4,Coordinator,Media,Production Asset Workflow and Server Environment Management
+4,Coordinator,Media,Media Access and Transfer Services
+4,Coordinator,Media,Source Media and Production Asset Archiving
+4,Coordinator,Media,Corporate Media Asset Management / Digital Archive User Support
+4,Coordinator,Media,AI-Powered Content Search Services
+5,Coordinator,Media,Production Asset Workflow and Server Environment Management
+5,Coordinator,Media,Media Access and Transfer Services
+5,Coordinator,Media,Corporate Media Asset Management / Digital Archive User Support
+5,Coordinator,Media,Review and Approval Services
+5,Coordinator,Media,Source Media and Production Asset Archiving
+6,Director,Scheduling,Scheduling and Booking Stations According to Space Utilization
+7,Engineer,Production Technology,Scheduling and Booking Stations According to Space Utilization
+7,Engineer,Production Technology,Graphics and Animation Finishing / Versioning
+7,Engineer,Production Technology,Production Asset Workflow and Server Environment Management
+8,Manager,Media,Production Asset Workflow and Server Environment Management
+8,Manager,Media,Media Access and Transfer Services
+8,Manager,Media,Corporate Media Asset Management / Digital Archive User Support
+8,Manager,Media,Source Media and Production Asset Archiving
+9,Coordinator,Media,Production Asset Workflow and Server Environment Management
+9,Coordinator,Media,Media Access and Transfer Services
+9,Coordinator,Media,Streaming Production Services
+10,Director,Operations,Scheduling and Booking Stations According to Space Utilization

@@ -3,7 +3,7 @@ id,ai_brainstorm_tasks,ai_brainstorm_tasks_context,ai_brainstrom_workflow,ai_bra
 2.0,Media Handling,,,Media Handling - create screeners and proxies automatically. Clients always want string-outs and clip outs. Things to do AE work. All the footage from the talent is grouped here and do product shots.
 2.0,Client Status Updates,,,"Client status updates - with Asana, would say the status was completed for clients and automated, ""Your project has finished archiving."" Lisa does do automation on who is in office with Airtable."
 2.0,Onboarding,,,"Onboarding - send someone an interactive walkthrough video so EPPO doesn't have to continue having individual meetings. Example, this person is working on a CBS project for this show. And  they can navigate through the tutorial or walkthrough based on their project and client needs."
-2.0,Team Updates,,,"Team Updates - Every meeting should be recorded to take notes so we can review
+2.0,Client Status Updates,,,"Team Updates - Every meeting should be recorded to take notes so we can review
 Cl"
 3.0,,,Production Asset Workflow and Server Environment Management,"Production Asset, Workflow, and Server Environment Management related to Orchestrator. It doesn't flag issues well. Would love to be able to send an email or slack that says something got stuck. Not getting notified with issues. AI to assist with problem solving, tell us what happened."
 3.0,,,Corporate Media Asset Management / Digital Archive User Support,Corporate Media Asset Management / Digital Archive User Support- OpenText. There's a lot of issues with having to open a PitStop ticket and troubleshooting. Can we have an AI assistant with OpenText?. Can the next tool we go to have an AI Assistant?
@@ -16,7 +16,6 @@ Cl"
 7.0,Client Status Updates,Client Status Updates - AI reaches out after a certain amount of time to a client to see if they are wrapped or need more time. Just an update.,,
 7.0,Onboarding,Onboarding - An AI chatbot chats with you to onboard.,,
 8.0,Shoot Media Ingest,Shoot Media Ingest - Transcribe - automatic transcription of a files for subtitles or audio edits or for producers to look over the edit for needs,,
-,Shoot Media Ingest,"Shoot Media Ingest - Automation Workflow- as soon of media ingested, it started to make the screeners and proxies",,
 9.0,Onboarding,Onboarding - Automatically generate Tickets and Requests we need for them such as using Service Now,,
 9.0,,,Corporate Media Asset Management / Digital Archive User Support,Corporate Media Asset Management / Digital Archive User Support- Expanding Cava as it becomes more cost effective to apply more AI-content-related search for more of the archive.
 9.0,,,Production Asset Workflow and Server Environment Management - Assign out a task to see who is working on something. Use a shared inbox to tag who is working on it and keep track. It is hard to divide out labor and we're not talking to each other. It's hard to know who is doing what.,Production Asset Workflow and Server Environment Management - Assign out a task to see who is working on something. Use a shared inbox to tag who is working on it and keep track. It is hard to divide out labor and we're not talking to each other. It's hard to know who is doing what.

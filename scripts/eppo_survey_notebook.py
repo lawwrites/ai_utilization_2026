@@ -1,299 +1,156 @@
-# =============================================================
-# EPPO AI & Automation Survey Analysis
-# =============================================================
-# SETUP: Run this in your terminal first:
-#
-#   pip install pandas matplotlib seaborn vaderSentiment nrclex
-#               wordcloud spacy textblob openpyxl
-#   python -m spacy download en_core_web_sm
-# =============================================================
-
-# ── Cell 1: Imports ──────────────────────────────────────────
+# ── AI Tool Interest Analysis ─────────────────────────────────
 import pandas as pd
 import matplotlib.pyplot as plt
-import matplotlib.ticker as mticker
+import matplotlib.gridspec as gridspec
 import seaborn as sns
-from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
-from nrclex import NRCLex
-from textblob import TextBlob
 from wordcloud import WordCloud
-import warnings
-warnings.filterwarnings("ignore")
 
-print("✅ All libraries loaded.")
-
-
-# ── Cell 2: Load Data ─────────────────────────────────────────
-df = pd.read_csv("survey_collection.csv")
-
-# Normalize column names (lowercase, strip spaces)
-df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
-
-print(f"✅ Loaded {len(df)} responses with {len(df.columns)} columns.")
-print("\nColumns found:")
-for c in df.columns:
-    print(f"  • {c}")
+# ── Load Data ─────────────────────────────────────────────────
+ai_tool = pd.read_csv('data/ai_tool_interest_cleaned.csv')
 
 
-# ── Cell 3: Quick Peek ────────────────────────────────────────
-df.head(3)
-
-
-# ── Cell 4: Demographics Overview ─────────────────────────────
-fig, axes = plt.subplots(1, 2, figsize=(14, 5))
-fig.suptitle("Survey Respondents Overview", fontsize=16, fontweight="bold")
-
-# Roles
-role_counts = df["role"].value_counts()
-axes[0].barh(role_counts.index, role_counts.values, color="#4C72B0")
-axes[0].set_title("Responses by Role")
-axes[0].set_xlabel("Count")
-
-# Divisions
-div_counts = df["operation_team_division"].value_counts()
-axes[1].barh(div_counts.index, div_counts.values, color="#DD8452")
-axes[1].set_title("Responses by Division")
-axes[1].set_xlabel("Count")
-
-plt.tight_layout()
-plt.savefig("demographics.png", dpi=150)
-plt.show()
-print("✅ Demographics chart saved.")
-
-
-# ── Cell 5: AI Tool Usage Ratings ─────────────────────────────
-rating_cols = {
-    "microsoft_copilot_tool_rating_1_to_5":    "MS Copilot",
-    "slack_ai_tool_rating_1_to_5":             "Slack AI",
-    "zoom_smart_recordings_tool_rating_1_to_5":"Zoom Smart Rec.",
-    "zapier_tool_rating_1_to_5":               "Zapier",
-    "paramount_ai_visual_search_tool_rating_1_to_5": "Paramount AI Search",
-    "adobe_creative_cloud_ai_tool_rating_1_to_5":    "Adobe CC AI",
-}
-
-ratings_df = df[list(rating_cols.keys())].rename(columns=rating_cols)
-
-# Average ratings bar chart
-avg_ratings = ratings_df.mean().sort_values(ascending=False)
-
-fig, ax = plt.subplots(figsize=(10, 5))
-bars = ax.bar(avg_ratings.index, avg_ratings.values, color=sns.color_palette("muted", len(avg_ratings)))
-ax.set_ylim(0, 5)
-ax.set_ylabel("Avg Rating (0–5)")
-ax.set_title("Average AI Tool Usage Ratings")
-ax.yaxis.set_major_locator(mticker.MultipleLocator(1))
-for bar, val in zip(bars, avg_ratings.values):
-    ax.text(bar.get_x() + bar.get_width()/2, val + 0.05, f"{val:.2f}", ha="center", fontsize=9)
-plt.xticks(rotation=20, ha="right")
-plt.tight_layout()
-plt.savefig("tool_ratings.png", dpi=150)
-plt.show()
-
-# Heatmap: each respondent vs each tool
-fig, ax = plt.subplots(figsize=(12, 6))
-sns.heatmap(
-    ratings_df.T,
-    annot=True, fmt=".0f", cmap="YlGnBu",
-    linewidths=0.5, ax=ax,
-    xticklabels=[f"R{i+1}" for i in range(len(df))],
-)
-ax.set_title("Tool Usage Heatmap (Per Respondent)")
-ax.set_xlabel("Respondent")
-plt.tight_layout()
-plt.savefig("tool_heatmap.png", dpi=150)
-plt.show()
-print("✅ Rating charts saved.")
-
-
-# ── Cell 6: VADER — Simple Sentiment Scoring ──────────────────
-# Positive / Neutral / Negative label for each free-text column
-
-vader = SentimentIntensityAnalyzer()
-
-FREE_TEXT_COLS = [
-    "workflow_blockers",
-    "client_workflow_related_questions",
-    "everyday_tasks_automate-ai_wish",
-    "workflow_optimization_with_ai",
-    "ai-brain_storm",
-    "clarification_of_workflow_blockers",
-    "fave_paramount_approved_ai_tools",
-    "least_fave_paramount_approved_ai_tools",
-    "ai_automation_tool_wish_list",
-    "client_requests_paramount_approved_ai_tools",
-]
-
-# Keep only cols that exist in the dataframe
-FREE_TEXT_COLS = [c for c in FREE_TEXT_COLS if c in df.columns]
-
-def vader_label(text):
-    if pd.isna(text) or str(text).strip() == "":
-        return "neutral", 0.0
-    score = vader.polarity_scores(str(text))["compound"]
-    if score >= 0.05:
-        return "positive", round(score, 3)
-    elif score <= -0.05:
-        return "negative", round(score, 3)
-    else:
-        return "neutral", round(score, 3)
-
-for col in FREE_TEXT_COLS:
-    df[[f"{col}_sentiment", f"{col}_score"]] = df[col].apply(
-        lambda x: pd.Series(vader_label(x))
+# ── Helper: split comma-separated column into counts ──────────
+def get_counts(df, column, top_n=10):
+    """
+    Splits comma-separated values, cleans them,
+    filters nulls and empty strings, then counts.
+    """
+    mask = df[column].notna()                  # exclude nulls
+    return (
+        df[mask][column]
+        .str.split(',')                        # split by comma
+        .explode()                             # one value per row
+        .str.strip()                           # remove extra spaces
+        .loc[lambda x: x != '']               # remove empty strings
+        .value_counts()                        # count each tool
+        .head(top_n)
     )
 
-print("✅ VADER sentiment columns added.")
-df[[c for c in df.columns if c.endswith("_sentiment")]].head(3)
+
+# ── Helper: add bar labels ─────────────────────────────────────
+def add_bar_labels(ax, values, text_color=PARAMOUNT_NAVY):
+    for i, val in enumerate(values):
+        ax.text(val + 0.1, i, str(val), va='center',
+                fontsize=9, color=text_color)
 
 
-# ── Cell 7: Sentiment Summary Chart ───────────────────────────
-sentiment_summary = {}
-for col in FREE_TEXT_COLS:
-    sc = f"{col}_sentiment"
-    if sc in df.columns:
-        counts = df[sc].value_counts()
-        sentiment_summary[col.replace("_", " ").title()] = counts
+# ── Chart 1: Most Essential Tools ────────────────────────────
+essential_counts = get_counts(ai_tool, 'essential_workflow_tools')
 
-summary_df = pd.DataFrame(sentiment_summary).T.fillna(0)
-for lbl in ["positive", "neutral", "negative"]:
-    if lbl not in summary_df.columns:
-        summary_df[lbl] = 0
-
-summary_df = summary_df[["positive", "neutral", "negative"]]
-
-ax = summary_df.plot(
-    kind="barh", stacked=True, figsize=(12, 7),
-    color=["#2ecc71", "#95a5a6", "#e74c3c"]
-)
-ax.set_title("Sentiment Distribution Across Free-Text Questions", fontsize=14, fontweight="bold")
-ax.set_xlabel("Number of Responses")
-ax.legend(title="Sentiment", bbox_to_anchor=(1.01, 1))
+fig, ax = plt.subplots(figsize=(12, 6))
+sns.barplot(x=essential_counts.values, y=essential_counts.index,
+            color=PARAMOUNT_ROYAL, ax=ax)
+ax.set_title('What Tools Are Most Essential to the Work?',
+             fontsize=14, fontweight='bold', color=PARAMOUNT_NAVY)
+ax.set_xlabel('Number of Mentions')
+ax.set_ylabel('Tool')
+add_bar_labels(ax, essential_counts.values)
 plt.tight_layout()
-plt.savefig("sentiment_distribution.png", dpi=150)
+plt.savefig(f'{GRAPHICS_DIR}/ai_chart1_essential_tools.png', dpi=150)
 plt.show()
-print("✅ Sentiment chart saved.")
+print('✅ Chart 1 saved.')
 
 
-# ── Cell 8: NRCLex — Detailed Emotion Analysis ────────────────
-# Detects: joy, trust, fear, surprise, sadness, disgust, anger, anticipation
+# ── Chart 2: Most vs Least Used Tools — Side by Side ─────────
+fave_counts  = get_counts(ai_tool, 'fave_paramount_approved_ai_tools')
+least_counts = get_counts(ai_tool, 'least_fave_paramount_approved_ai_tools')
 
-def get_emotions(text):
-    if pd.isna(text) or str(text).strip() == "":
-        return {}
-    emotion = NRCLex(str(text))
-    return emotion.raw_emotion_scores
+# Get all unique tools across both columns so bars align
+all_tools = list(set(fave_counts.index) | set(least_counts.index))
 
-EMOTION_COLS = ["workflow_blockers", "ai-brain_storm", "ai_automation_tool_wish_list"]
-EMOTION_COLS = [c for c in EMOTION_COLS if c in df.columns]
+# Reindex both series to include all tools — fill missing with 0
+fave_aligned  = fave_counts.reindex(all_tools, fill_value=0).sort_values(ascending=False)
+least_aligned = least_counts.reindex(all_tools, fill_value=0)
 
-emotion_results = {}
-for col in EMOTION_COLS:
-    all_emotions = df[col].apply(get_emotions)
-    emotion_df = pd.DataFrame(list(all_emotions)).fillna(0)
-    emotion_results[col] = emotion_df.mean().sort_values(ascending=False)
+# Sort by most liked descending
+fave_aligned  = fave_aligned.sort_values(ascending=False)
+least_aligned = least_aligned.reindex(fave_aligned.index)  # match sort order
 
-# Plot one chart per column
-for col, emo_series in emotion_results.items():
-    fig, ax = plt.subplots(figsize=(9, 4))
-    emo_series.plot(kind="bar", ax=ax, color=sns.color_palette("husl", len(emo_series)))
-    ax.set_title(f"Emotion Profile: {col.replace('_', ' ').title()}", fontsize=13)
-    ax.set_ylabel("Avg Emotion Score")
-    ax.set_xlabel("Emotion")
-    plt.xticks(rotation=30, ha="right")
-    plt.tight_layout()
-    plt.savefig(f"emotions_{col}.png", dpi=150)
-    plt.show()
+fig, axes = plt.subplots(1, 2, figsize=(18, 7))
+fig.suptitle('What Tools Do Teammates Use the Most vs. the Least?',
+             fontsize=15, fontweight='bold', color=PARAMOUNT_NAVY)
 
-print("✅ Emotion charts saved.")
+# Most liked — left chart
+sns.barplot(x=fave_aligned.values, y=fave_aligned.index,
+            color=PARAMOUNT_ROYAL, ax=axes[0])
+axes[0].set_title('Most Used / Liked', fontsize=13,
+                  fontweight='bold', color=PARAMOUNT_NAVY)
+axes[0].set_xlabel('Number of Mentions')
+axes[0].set_ylabel('Tool')
+add_bar_labels(axes[0], fave_aligned.values)
 
+# Least liked — right chart
+sns.barplot(x=least_aligned.values, y=least_aligned.index,
+            color=PARAMOUNT_STEEL, ax=axes[1])
+axes[1].set_title('Least Used / Liked', fontsize=13,
+                  fontweight='bold', color=PARAMOUNT_NAVY)
+axes[1].set_xlabel('Number of Mentions')
+axes[1].set_ylabel('')                         # no y label needed — same tools
+add_bar_labels(axes[1], least_aligned.values)
 
-# ── Cell 9: Topic-Based Sentiment (Aspect-Based) ───────────────
-# We look for EPPO-specific topics in free text, then score each mention
-
-TOPICS = {
-    "Media Access":        ["media access", "transfer", "upload", "download"],
-    "Archiving":           ["archiv", "storage", "drive", "backup"],
-    "Review & Approval":   ["review", "approval", "approve", "feedback"],
-    "Scheduling":          ["schedul", "booking", "station", "space"],
-    "AI Search":           ["ai search", "visual search", "search", "discover"],
-    "Live / Streaming":    ["live", "stream", "clip", "publish"],
-    "Graphics":            ["graphic", "animation", "finish", "version"],
-    "Automation":          ["automat", "zapier", "workflow", "repeat"],
-    "Copilot / Slack AI":  ["copilot", "slack ai", "slack"],
-}
-
-def topic_sentiment(text):
-    """Return dict of {topic: compound_score} for topics found in text."""
-    if pd.isna(text):
-        return {}
-    text_lower = str(text).lower()
-    results = {}
-    for topic, keywords in TOPICS.items():
-        if any(kw in text_lower for kw in keywords):
-            score = vader.polarity_scores(text_lower)["compound"]
-            results[topic] = round(score, 3)
-    return results
-
-# Combine all free-text columns into one string per respondent
-df["all_text"] = df[FREE_TEXT_COLS].fillna("").agg(" ".join, axis=1)
-
-topic_scores_list = df["all_text"].apply(topic_sentiment)
-topic_scores_df = pd.DataFrame(list(topic_scores_list)).fillna(0)
-
-# Average topic sentiment
-avg_topic = topic_scores_df.mean().sort_values()
-
-fig, ax = plt.subplots(figsize=(10, 6))
-colors = ["#e74c3c" if v < 0 else "#2ecc71" for v in avg_topic.values]
-ax.barh(avg_topic.index, avg_topic.values, color=colors)
-ax.axvline(0, color="black", linewidth=0.8, linestyle="--")
-ax.set_title("Topic-Based Sentiment (Avg VADER Score per Topic)", fontsize=13, fontweight="bold")
-ax.set_xlabel("Avg Compound Score  (negative ← 0 → positive)")
 plt.tight_layout()
-plt.savefig("topic_sentiment.png", dpi=150)
+plt.savefig(f'{GRAPHICS_DIR}/ai_chart2_most_vs_least.png', dpi=150)
 plt.show()
-print("✅ Topic sentiment chart saved.")
+print('✅ Chart 2 saved.')
 
 
-# ── Cell 10: Word Cloud — AI Brainstorm ───────────────────────
-brainstorm_col = "ai-brain_storm" if "ai-brain_storm" in df.columns else None
+# ── Chart 3: Tools Teammates Wish For ─────────────────────────
+wish_counts = get_counts(ai_tool, 'ai_automation_tool_wish_list')
 
-if brainstorm_col:
-    combined_text = " ".join(df[brainstorm_col].dropna().astype(str))
-    wc = WordCloud(
-        width=900, height=450,
-        background_color="white",
-        colormap="Blues",
-        max_words=80,
-        collocations=False,
-    ).generate(combined_text)
-
-    plt.figure(figsize=(12, 6))
-    plt.imshow(wc, interpolation="bilinear")
-    plt.axis("off")
-    plt.title("AI Brainstorm — Most Common Words", fontsize=14, fontweight="bold")
-    plt.tight_layout()
-    plt.savefig("wordcloud_brainstorm.png", dpi=150)
-    plt.show()
-    print("✅ Word cloud saved.")
-else:
-    print("⚠️ AI Brainstorm column not found — skipping word cloud.")
-
-
-# ── Cell 11: Export Results ────────────────────────────────────
-output_cols = (
-    ["first_name", "last_name", "role", "operation_team_division"]
-    + [c for c in df.columns if c.endswith("_sentiment") or c.endswith("_score")]
+# Combine all text for word cloud
+wish_text = ' '.join(
+    ai_tool['ai_automation_tool_wish_list']
+    .dropna()
+    .astype(str)
 )
-output_cols = [c for c in output_cols if c in df.columns]
 
-df[output_cols].to_csv("survey_sentiment_results.csv", index=False)
-print("✅ Results exported to survey_sentiment_results.csv")
+# Word cloud + bar side by side
+fig, axes = plt.subplots(1, 2, figsize=(18, 7))
+fig.suptitle('What Tools Do Teammates Wish They Had Access To?',
+             fontsize=15, fontweight='bold', color=PARAMOUNT_NAVY)
 
-print("\n🎉 Analysis complete! Files saved:")
-for f in [
-    "demographics.png", "tool_ratings.png", "tool_heatmap.png",
-    "sentiment_distribution.png", "topic_sentiment.png",
-    "wordcloud_brainstorm.png", "survey_sentiment_results.csv"
-]:
-    print(f"  📄 {f}")
+# Word cloud — left
+wc = WordCloud(
+    width=700, height=450,
+    background_color=PARAMOUNT_WHITE,
+    colormap='Blues',
+    max_words=60,
+    collocations=False,
+).generate(wish_text)
+axes[0].imshow(wc, interpolation='bilinear')
+axes[0].axis('off')
+axes[0].set_title('Wish List — Word Cloud', fontsize=13,
+                  fontweight='bold', color=PARAMOUNT_NAVY)
+
+# Bar chart — right
+sns.barplot(x=wish_counts.values, y=wish_counts.index,
+            color=PARAMOUNT_NAVY, ax=axes[1])
+axes[1].set_title('Wish List — Top Mentions', fontsize=13,
+                  fontweight='bold', color=PARAMOUNT_NAVY)
+axes[1].set_xlabel('Number of Mentions')
+axes[1].set_ylabel('Tool')
+add_bar_labels(axes[1], wish_counts.values)
+
+plt.tight_layout()
+plt.savefig(f'{GRAPHICS_DIR}/ai_chart3_wish_list.png', dpi=150)
+plt.show()
+print('✅ Chart 3 saved.')
+
+
+# ── Chart 4: Tools Clients Request ───────────────────────────
+client_counts = get_counts(ai_tool, 'client_requests_paramount_approved_ai_tools')
+
+fig, ax = plt.subplots(figsize=(12, 6))
+sns.barplot(x=client_counts.values, y=client_counts.index,
+            color=PARAMOUNT_SILVER, ax=ax)
+ax.set_title('What Tools Do Clients Request or Ask About?',
+             fontsize=14, fontweight='bold', color=PARAMOUNT_NAVY)
+ax.set_xlabel('Number of Mentions')
+ax.set_ylabel('Tool')
+add_bar_labels(ax, client_counts.values)
+plt.tight_layout()
+plt.savefig(f'{GRAPHICS_DIR}/ai_chart4_client_requests.png', dpi=150)
+plt.show()
+print('✅ Chart 4 saved.')
+
+print('\n🎉 All AI Tool Interest charts complete!')

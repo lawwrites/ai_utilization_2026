@@ -1,0 +1,31 @@
+# ── EPPO AI Survey Analysis — Requirements ───────────────────
+# Install all dependencies with:
+#   pip install -r requirements.txt
+#
+# Then download the spaCy language model:
+#   python -m spacy download en_core_web_sm
+
+# ── Data manipulation ─────────────────────────────────────────
+pandas
+numpy
+
+# ── Visualization ─────────────────────────────────────────────
+matplotlib
+seaborn
+
+# ── NLP & Sentiment Analysis ──────────────────────────────────
+spacy
+vaderSentiment
+nrclex
+textblob
+wordcloud
+
+# ── File handling ─────────────────────────────────────────────
+openpyxl
+
+# ── Jupyter ───────────────────────────────────────────────────
+jupyter
+ipykernel
+
+# ── Built-in libraries (no install needed) ───────────────────
+# os, re, collections, warnings, base64 — included with Python
